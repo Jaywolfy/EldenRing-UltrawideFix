@@ -75,7 +75,7 @@ static BOOL patch(const char *name, const char *pattern, int offset, const unsig
 }
 
 // The game only offers resolutions from a built-in 16:9 table of <int width, int height> pairs
-// (800x450 ... 3840x2160). The custom resolution replaces the 16:9 entry with the same height
+// (800x450 ... 3840x2160, 12 entries). The custom resolution replaces the 16:9 entry with the same height
 // (3440x1440 -> 2560x1440, 2560x1080 -> 1920x1080, 5120x1440 -> 2560x1440), so it shows up where
 // players expect it; without a same-height entry it replaces 1920x1080.
 static void patch_resolution_table(int w, int h)
@@ -84,7 +84,7 @@ static void patch_resolution_table(int w, int h)
     unsigned char *sig = find_unique("80 07 00 00 38 04 00 00 00 08 00 00 80 04 00 00", &count);
     if (!sig) { log_line("Resolution table: pattern found %d times (expected 1) - skipped", count); return; }
     int *table = (int *)sig - 7 * 2;   // 1920x1080 is the 8th entry
-    const int entries = 13;
+    const int entries = 12;
     if (table[0] != 800 || table[1] != 450 || table[(entries - 1) * 2] != 3840 || table[(entries - 1) * 2 + 1] != 2160) {
         log_line("Resolution table: unexpected layout - skipped");
         return;
