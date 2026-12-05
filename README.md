@@ -150,7 +150,8 @@ Restart the game after changing settings.
 Every time the game starts, the mod writes **`scripts\ERUltrawide.log`**. It should look like this:
 
 ```
-ERUltrawide 1.0.0 started
+ERUltrawide 1.0.1 started
+Game: eldenring.exe, version 2.7.2.0
 Target resolution 3440x1440
 Black bars: applied (…)
 Resolution table: 2560x1440 -> 3440x1440 applied
@@ -161,8 +162,10 @@ done
 
 - **No log file at all?** The mod wasn't loaded. Check that `dinput8.dll` is next to `eldenring.exe` and
   that you started the game without EAC.
+- **A line says `waiting in the background`?** Your mod loader started the mod before the game had
+  unpacked its code. That's fine: the mod keeps looking and then writes `All fixes applied after … s`.
 - **A line says `skipped`?** A game update probably moved that part of the game. Please
-  [open an issue](../../issues) and attach the log and your game version.
+  [open an issue](../../issues) and attach the log.
 
 ## FAQ & troubleshooting
 
@@ -186,9 +189,10 @@ That's how the game places the HUD on wide screens, and it can't be changed with
 DLL mods are sometimes flagged as false positives. The full source code is in this repository, and
 `dinput8.dll` is the unmodified [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
 
-**I already use another mod loader (Elden Mod Loader, ModEngine 2 …).**
+**I already use another mod loader (Elden Mod Loader, ModEngine 2, me3 …).**
 Then you don't need the included `dinput8.dll`. Load `ERUltrawide.asi` with your loader instead. For DLL
-loaders, rename it to `ERUltrawide.dll`.
+loaders, rename it to `ERUltrawide.dll`. Since version 1.0.1 this also works with loaders that inject very
+early (before 1.0.1 the log said `pattern found 0 times` for every fix).
 
 **Does it work with the FPS unlock or other mods?**
 Yes. It only changes the four spots listed above and works alongside other mods.
@@ -279,6 +283,8 @@ Nach jedem Spielstart steht in **`scripts\ERUltrawide.log`**, was der Mod gemach
 
 - **Keine Log-Datei?** Dann wurde der Mod nicht geladen. Prüfe, ob `dinput8.dll` neben `eldenring.exe`
   liegt und ob du ohne EAC gestartet hast.
+- **Steht dort `waiting in the background`?** Dein Mod-Loader hat den Mod sehr früh gestartet. Kein
+  Problem: Der Mod sucht weiter und meldet dann `All fixes applied after … s`.
 - **Steht irgendwo `skipped`?** Dann hat vermutlich ein Spiel-Update etwas verschoben. Bitte ein
   [Issue](../../issues) mit der Log-Datei eröffnen.
 

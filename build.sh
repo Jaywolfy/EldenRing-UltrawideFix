@@ -7,7 +7,7 @@ UAL_VERSION=v9.7.4
 VERSION=$(grep -oP '#define ERU_VERSION "\K[^"]+' src/ERUltrawide.c)
 
 rm -rf build && mkdir -p build/pkg/scripts
-$ZIG cc -target x86_64-windows-gnu -O2 -shared -s -o build/pkg/scripts/ERUltrawide.asi src/ERUltrawide.c -luser32
+$ZIG cc -target x86_64-windows-gnu -O2 -shared -s -o build/pkg/scripts/ERUltrawide.asi src/ERUltrawide.c -luser32 -lversion
 rm -f build/pkg/scripts/ERUltrawide.lib
 cp src/ERUltrawide.ini build/pkg/scripts/
 
